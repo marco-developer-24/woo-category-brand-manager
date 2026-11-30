@@ -239,7 +239,7 @@ class MarcasPorCategoria {
 
         $category = null;
 
-        if (is_product_category()) {
+        if ( function_exists( 'is_product_category' ) && is_product_category() ) {
             $category = get_queried_object();
         } elseif ( isset( $_GET['product_cat'] ) && is_string( $_GET['product_cat'] ) ) {
             $category = get_term_by(
