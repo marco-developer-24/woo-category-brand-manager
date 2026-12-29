@@ -271,15 +271,22 @@ class MarcasPorCategoria {
             $clear_url = '';
         }
 
-        $html = '<ul class="marcas-logos">';
+        $html = '<ul class="marcas-logos" aria-label="Marcas disponibles en esta categoría">';
 
         foreach ($marcas as $slug => $marca) {
 
             $active_class = ($active_brand === $slug) ? ' active' : '';
 
             $html .= '<li class="marca-item">';
-            $aria_current = ($active_brand === $slug) ? ' aria-current="true"' : '';
-            $html .= '<a class="' . $active_class . '" href="' . esc_url($marca['url']) . '" title="' . esc_attr($marca['name'] . ' (' . $marca['count'] . ' productos)') . '"' . $aria_current . '>';
+            $is_active = ($active_brand === $slug);
+            $aria_current = $is_active ? ' aria-current="true"' : '';
+            $aria_label = sprintf(
+                '%1$s, %2$s productos%3$s',
+                $marca['name'],
+                number_format_i18n($marca['count']),
+                $is_active ? ', filtro activo' : ''
+            );
+            $html .= '<a class="' . $active_class . '" href="' . esc_url($marca['url']) . '" title="' . esc_attr($marca['name'] . ' (' . $marca['count'] . ' productos)') . '" aria-label="' . esc_attr($aria_label) . '"' . $aria_current . '>';
 
             if (!empty($marca['img'])) {
                 $html .= '<img src="' . esc_url($marca['img']) . '" alt="' . esc_attr($marca['name']) . '" loading="lazy" decoding="async">';
