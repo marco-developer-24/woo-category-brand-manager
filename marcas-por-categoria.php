@@ -162,10 +162,13 @@ class MarcasPorCategoria {
         if (!$category) return [];
 
         $args = [
-            'post_type'      => 'product',
-            'posts_per_page' => -1,
-            'fields'         => 'ids',
-            'tax_query'      => [
+            'post_type'              => 'product',
+            'posts_per_page'         => -1,
+            'fields'                 => 'ids',
+            'no_found_rows'          => true,
+            'update_post_meta_cache' => false,
+            'update_post_term_cache' => false,
+            'tax_query'              => [
                 [
                     'taxonomy' => 'product_cat',
                     'field'    => 'term_id',
