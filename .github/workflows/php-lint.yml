@@ -64,7 +64,7 @@ jobs:
         run: npx --yes @wordpress/env start
 
       - name: Run brand aggregation integration tests
-        run: npx --yes @wordpress/env run tests-cli wp eval-file wp-content/plugins/woo-category-brand-manager/tests/integration/test-brand-aggregation.php
+        run: npx --yes @wordpress/env run tests-cli php -d memory_limit=512M /usr/local/bin/wp eval-file wp-content/plugins/woo-category-brand-manager/tests/integration/test-brand-aggregation.php
 
       - name: Stop WordPress environment
         if: always()
